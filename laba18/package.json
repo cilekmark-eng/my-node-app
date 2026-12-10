@@ -1,0 +1,17 @@
+{
+  "name": "laba18",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №18: исследование методов работы модуля OS",
+  "main": "os-info.js",
+  "scripts": {
+    "info": "node os-info.js",
+    "resources": "node os-resources.js",
+    "network": "node os-network.js",
+    "monitor": "node os-monitor.js"
+  },
+  "author": "Чилек Марк Геннадьевич",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
