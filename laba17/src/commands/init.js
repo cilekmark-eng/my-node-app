@@ -70,7 +70,6 @@ async function runInteractive(base) {
   });
 }
 
-// Задания 3 и 5: интерактивный init + работа через флаги.
 module.exports = function register(program) {
   program
     .command('init')
@@ -88,8 +87,6 @@ module.exports = function register(program) {
       const flagOptions = optionsFromFlags(opts);
       const canInteract = opts.interactive !== false && process.stdin.isTTY;
 
-      // Неинтерактивный режим:
-      // либо явно через --no-interactive, либо когда stdin не терминал.
       if (!canInteract) {
         const stdinName = await readStdin();
         const name = opts.name || stdinName;
@@ -113,7 +110,6 @@ module.exports = function register(program) {
         return;
       }
 
-      // Все обязательные данные переданы флагами — диалог не запускается.
       if (opts.name && opts.type) {
         summarize(
           projectService.init({
@@ -127,7 +123,6 @@ module.exports = function register(program) {
         return;
       }
 
-      // Интерактивный диалог.
       summarize(await runInteractive({ name: opts.name, type: opts.type, options: flagOptions }));
     });
 };

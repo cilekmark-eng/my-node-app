@@ -2,7 +2,6 @@
 
 const fs = require('fs');
 
-// Обработка списка файлов. Возвращает результат и вызывает onProgress(текущий, всего, файл).
 function processFiles({ files = [], onProgress } = {}) {
   const processed = [];
   const missing = [];

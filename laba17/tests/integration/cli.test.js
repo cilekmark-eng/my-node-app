@@ -5,7 +5,6 @@ const path = require('path');
 
 const BIN = path.join(__dirname, '..', '..', 'bin', 'my-cli.js');
 
-// Запускаем CLI как отдельный процесс, чтобы проверить реальные коды возврата.
 function runCli(args, options = {}) {
   return spawnSync(process.execPath, [BIN, ...args], {
     encoding: 'utf8',

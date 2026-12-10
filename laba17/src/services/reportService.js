@@ -31,12 +31,10 @@ function renderReport(type, meta) {
       );
     case 'pdf':
     default:
-      // Заглушка: в учебных целях содержимое не является настоящим PDF.
       return `%PDF-1.4\n% Отчёт ЛР17, сгенерировано ${generatedAt}\n%%EOF\n`;
   }
 }
 
-// Генерация отчёта. Возвращает объект-результат, выбрасывает CliError при ошибке.
 function generate({ type = 'html', output, dryRun = false, force = false } = {}) {
   if (!VALID_TYPES.includes(type)) {
     throw new CliError(

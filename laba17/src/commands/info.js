@@ -3,7 +3,6 @@
 const infoService = require('../services/infoService');
 const output = require('../utils/output');
 
-// Задание 1: вывод информации о группе.
 module.exports = function register(program) {
   program
     .command('info')

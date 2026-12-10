@@ -16,8 +16,6 @@ const registerProcess = require('./commands/process');
 
 const VERSION = '1.0.0';
 
-// Тонкий слой: commander только сопоставляет флаги с объектом опций,
-// вся логика находится в сервисах.
 function buildProgram() {
   const program = new Command();
 
@@ -38,7 +36,6 @@ function buildProgram() {
   registerDeploy(program);
   registerProcess(program);
 
-  // Неизвестная команда -> понятное сообщение и код возврата 1.
   program.on('command:*', (operands) => {
     logger.error(`неизвестная команда "${operands[0]}"`);
     logger.info('Для справки используйте: my-cli --help');
@@ -52,7 +49,6 @@ function run(argv) {
   errors.setupProcessHandlers();
   const program = buildProgram();
 
-  // Запуск без аргументов -> вывод справки (код возврата 0).
   if (argv.length <= 2) {
     program.outputHelp();
     return;

@@ -4,7 +4,6 @@ const buildService = require('../services/buildService');
 const logger = require('../utils/logger');
 const spinner = require('../utils/spinner');
 
-// Задание 5: команда build со спиннером.
 module.exports = function register(program) {
   program
     .command('build')

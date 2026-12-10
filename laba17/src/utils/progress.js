@@ -2,7 +2,6 @@
 
 const cliProgress = require('cli-progress');
 
-// Прогресс-бар обновляется в одной строке (\r) и пишет в stderr.
 function createBar() {
   return new cliProgress.SingleBar(
     {

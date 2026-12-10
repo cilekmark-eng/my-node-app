@@ -1,7 +1,5 @@
 'use strict';
 
-// Чтение данных из stdin (например, `echo "my-project" | my-cli init`).
-// Возвращает null, если stdin — терминал или данных нет.
 function readStdin() {
   return new Promise((resolve) => {
     if (process.stdin.isTTY) {
@@ -24,7 +22,6 @@ function readStdin() {
     process.stdin.on('end', finish);
     process.stdin.on('error', finish);
 
-    // Страховка: не блокируем приложение, если поток не завершится сам.
     setTimeout(finish, 200);
   });
 }

@@ -4,7 +4,6 @@ const testService = require('../services/testService');
 const logger = require('../utils/logger');
 const spinner = require('../utils/spinner');
 
-// Задание 5: команда запуска тестов проекта.
 module.exports = function register(program) {
   program
     .command('test')

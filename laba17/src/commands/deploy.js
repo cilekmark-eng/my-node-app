@@ -6,7 +6,6 @@ const logger = require('../utils/logger');
 const spinner = require('../utils/spinner');
 const { CliError } = require('../utils/errors');
 
-// Задание 5: команда deploy с подтверждением для production.
 module.exports = function register(program) {
   program
     .command('deploy')

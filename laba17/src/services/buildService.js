@@ -3,7 +3,6 @@
 const fs = require('fs');
 const { CliError } = require('../utils/errors');
 
-// Кандидаты на файл конфигурации, если путь не задан явно.
 const DEFAULT_CANDIDATES = ['config.json', 'cli.config.json', 'package.json'];
 
 function resolveConfig(configPath) {

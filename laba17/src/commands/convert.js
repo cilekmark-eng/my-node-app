@@ -4,7 +4,6 @@ const convertService = require('../services/convertService');
 const logger = require('../utils/logger');
 const output = require('../utils/output');
 
-// Задание 2: конвертация файла с длинными/короткими опциями.
 module.exports = function register(program) {
   program
     .command('convert')

@@ -26,7 +26,6 @@ function typeLabel(value) {
   return found.label;
 }
 
-// Инициализация проекта: собирает нормализованный объект результата.
 function init({ name, type, options = [], git = false, token } = {}) {
   if (!name) throw new CliError('не указано название проекта (--name)');
 

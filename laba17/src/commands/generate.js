@@ -3,7 +3,6 @@
 const reportService = require('../services/reportService');
 const logger = require('../utils/logger');
 
-// Задание 2: опции и флаги для генерации отчёта.
 module.exports = function register(program) {
   program
     .command('generate')

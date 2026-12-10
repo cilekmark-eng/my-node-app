@@ -33,7 +33,6 @@ function serialize(records, format) {
   }
 }
 
-// Конвертация файла между форматами.
 function convert({ input, to = 'json', output } = {}) {
   if (!input) throw new CliError('не указан входной файл (--input)');
   if (!VALID_FORMATS.includes(to)) {
@@ -50,7 +49,6 @@ function convert({ input, to = 'json', output } = {}) {
   try {
     records = JSON.parse(raw);
   } catch (_) {
-    // Если входной файл не JSON — трактуем каждую строку как запись.
     records = raw
       .trim()
       .split(/\r?\n/)

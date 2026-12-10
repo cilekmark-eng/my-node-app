@@ -8,7 +8,6 @@ const spinner = require('../utils/spinner');
 const progress = require('../utils/progress');
 const { CliError } = require('../utils/errors');
 
-// Задание 4: цвета, спиннеры, прогресс-бары и разделение потоков.
 module.exports = function register(program) {
   program
     .command('process')
@@ -36,14 +35,12 @@ module.exports = function register(program) {
       if (bar) bar.stop();
       spin.stop();
 
-      // Логи и предупреждения — в stderr.
       result.processed.forEach((item) => logger.success(`Файл ${item.file} обработан`));
       result.missing.forEach((file) => logger.error(`Файл ${file} не найден`));
       if (result.missing.length > 0) {
         logger.warn(`Пропущено ${result.missing.length} файл(ов)`);
       }
 
-      // Данные — в stdout (или в указанный файл).
       const json = JSON.stringify(result.data, null, 2);
       if (opts.output && opts.output !== '-') {
         fs.writeFileSync(opts.output, json + '\n', 'utf8');
