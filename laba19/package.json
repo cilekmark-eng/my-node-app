@@ -1,0 +1,18 @@
+{
+  "name": "laba19",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №19: исследование методов работы модуля Events",
+  "main": "event-bus.js",
+  "scripts": {
+    "basic": "node events-basic.js",
+    "once": "node events-once.js",
+    "class": "node events-class.js",
+    "advanced": "node events-advanced.js",
+    "bus": "node event-bus.js"
+  },
+  "author": "Чилек Марк Геннадьевич",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
