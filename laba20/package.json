@@ -1,0 +1,18 @@
+{
+  "name": "laba20",
+  "version": "1.0.0",
+  "description": "Лабораторная работа №20: исследование методов управления маршрутами с использованием объекта HTTP Request",
+  "main": "http-advanced.js",
+  "scripts": {
+    "server": "node http-server.js",
+    "headers": "node http-headers.js",
+    "body": "node http-body.js",
+    "router": "node http-router.js",
+    "advanced": "node http-advanced.js"
+  },
+  "author": "Чилек Марк Геннадьевич",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

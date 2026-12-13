@@ -1,0 +1,29 @@
+:root {
+  --bg: #0c0c0c;
+  --fg: #d2d2d2;
+  --accent: #e6be5a;
+}
+
+body {
+  margin: 0;
+  padding: 40px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Consolas, "Courier New", monospace;
+}
+
+h1 {
+  color: var(--accent);
+  font-size: 22px;
+}
+
+p {
+  line-height: 1.6;
+}
+
+#status {
+  margin-top: 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
