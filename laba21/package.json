@@ -1,0 +1,14 @@
+{
+  "name": "laba21-streams",
+  "version": "1.0.0",
+  "description": "Lab work No. 21: study of methods for working with streams in Node.js",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "task1": "node stream-readable.js",
+    "task2": "node stream-writable.js",
+    "task3": "node stream-pipe.js",
+    "task4": "node stream-transform.js",
+    "task5": "node stream-pipeline.js"
+  }
+}

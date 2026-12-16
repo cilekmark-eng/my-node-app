@@ -1,0 +1,22 @@
+Lab work No. 21
+Topic: Streams in Node.js
+Group: BBMO-01-23
+Student: Chilek Mark Gennadievich
+
+Node.js provides four main types of streams:
+- Readable  — a stream for reading data;
+- Writable  — a stream for writing data;
+- Duplex    — a stream that supports both reading and writing;
+- Transform — a Duplex stream that transforms data on the fly.
+
+Streams allow processing large amounts of data without loading it
+entirely into memory: the data is transferred in small portions
+(chunks), and the backpressure mechanism regulates the read and write speed.
+
+The pipe() method connects a readable stream to a writable one, but on error
+it does not close the remaining streams. The pipeline() function is more reliable:
+on any error it automatically destroys all streams and releases resources.
+
+The pipe() method connects a readable stream to a writable one, but on error
+it does not close the remaining streams. The pipeline() function is more reliable:
+on any error it automatically destroys all streams and releases resources.
