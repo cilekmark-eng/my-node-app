@@ -2,9 +2,9 @@
 
 const http = require('http');
 
-const GROUP = 'ББМО-01-23';
-// HTTP-заголовки допускают только Latin-1, поэтому кириллицу в X-Group передать нельзя.
-// Для заголовка используем латинскую запись группы, кириллица остаётся в теле ответов.
+const GROUP = 'BBMO-01-23';
+// HTTP header values allow only Latin-1, so a Cyrillic group cannot be sent in X-Group.
+// For the header we use the Latin spelling of the group; Cyrillic stays in the response bodies.
 const GROUP_HEADER = 'BBMO-01-23';
 const PORT = 3000;
 
@@ -33,12 +33,12 @@ const server = http.createServer((request, response) => {
     console.log(`[setHeader] X-Temp: ${response.getHeader('x-temp')}`);
     console.log(`[hasHeader] x-temp: ${response.hasHeader('x-temp')}`);
     response.removeHeader('X-Temp');
-    console.log('[removeHeader] X-Temp удалён');
-    console.log(`[hasHeader] x-temp после удаления: ${response.hasHeader('x-temp')}`);
+    console.log('[removeHeader] X-Temp removed');
+    console.log(`[hasHeader] x-temp after removal: ${response.hasHeader('x-temp')}`);
     console.log(`[getHeader] x-group: ${response.getHeader('x-group')}`);
     response.writeHead(200);
-    response.end('<!DOCTYPE html>\n<html lang="ru">\n<head><meta charset="utf-8"><title>Заголовки</title></head>\n' +
-      `<body>\n<h1>Кастомные заголовки установлены</h1>\n<p>Группа: ${GROUP}</p>\n</body>\n</html>`);
+    response.end('<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>Headers</title></head>\n' +
+      `<body>\n<h1>Custom headers are set</h1>\n<p>Group: ${GROUP}</p>\n</body>\n</html>`);
     return;
   }
 
@@ -69,16 +69,16 @@ function printHeaders(headers) {
 
 async function demo() {
   await new Promise((resolve) => server.listen(PORT, resolve));
-  console.log(`Сервер запущен на порту ${PORT}`);
+  console.log(`Server started on port ${PORT}`);
 
   console.log('');
-  console.log('# Запрос: GET /headers');
+  console.log('# Request: GET /headers');
   console.log(`$ curl http://localhost:${PORT}/headers`);
   let response = await fetch(`http://localhost:${PORT}/headers`);
   console.log(await response.text());
 
   console.log('');
-  console.log('# Запрос: GET /headers с кастомным User-Agent');
+  console.log('# Request: GET /headers with a custom User-Agent');
   console.log(`$ curl -A "StudentAgent/1.0" http://localhost:${PORT}/headers`);
   response = await fetch(`http://localhost:${PORT}/headers`, { headers: { 'User-Agent': 'StudentAgent/1.0' } });
   const data = await response.json();
@@ -89,14 +89,14 @@ async function demo() {
   }, null, 2));
 
   console.log('');
-  console.log('# Запрос: GET /headers/set');
+  console.log('# Request: GET /headers/set');
   console.log(`$ curl -I http://localhost:${PORT}/headers/set`);
   response = await fetch(`http://localhost:${PORT}/headers/set`, { method: 'HEAD' });
   console.log(`HTTP/1.1 ${response.status} ${response.statusText}`);
   printHeaders(response.headers);
 
   console.log('');
-  console.log('# Запрос: GET /headers/check');
+  console.log('# Request: GET /headers/check');
   console.log(`$ curl http://localhost:${PORT}/headers/check`);
   response = await fetch(`http://localhost:${PORT}/headers/check`);
   console.log(await response.text());
@@ -108,6 +108,6 @@ if (require.main === module) {
   if (process.argv.includes('--demo')) {
     demo();
   } else {
-    server.listen(PORT, () => console.log(`Сервер запущен на порту ${PORT}`));
+    server.listen(PORT, () => console.log(`Server started on port ${PORT}`));
   }
 }

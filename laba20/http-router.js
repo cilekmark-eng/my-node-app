@@ -2,13 +2,13 @@
 
 const http = require('http');
 
-const GROUP = 'ББМО-01-23';
+const GROUP = 'BBMO-01-23';
 const PORT = 3000;
 
 let nextId = 3;
 const students = [
-  { id: 1, name: 'Иван', group: GROUP },
-  { id: 2, name: 'Мария', group: GROUP },
+  { id: 1, name: 'Ivan', group: GROUP },
+  { id: 2, name: 'Maria', group: GROUP },
 ];
 
 const demoLogs = [];
@@ -30,7 +30,7 @@ function readBody(request) {
       try {
         resolve(text ? JSON.parse(text) : {});
       } catch (error) {
-        reject(new Error('Некорректный JSON'));
+        reject(new Error('Invalid JSON'));
       }
     });
     request.on('error', reject);
@@ -51,7 +51,7 @@ function listStudents(request, response, query) {
 function getStudent(request, response, query, params) {
   const student = students.find((item) => item.id === Number(params.id));
   if (!student) {
-    sendJson(response, 404, { error: 'Студент не найден' });
+    sendJson(response, 404, { error: 'Student not found' });
     return;
   }
   sendJson(response, 200, student);
@@ -68,7 +68,7 @@ async function createStudent(request, response) {
 async function updateStudent(request, response, query, params) {
   const student = students.find((item) => item.id === Number(params.id));
   if (!student) {
-    sendJson(response, 404, { error: 'Студент не найден' });
+    sendJson(response, 404, { error: 'Student not found' });
     return;
   }
   const body = await readBody(request);
@@ -79,7 +79,7 @@ async function updateStudent(request, response, query, params) {
 function deleteStudent(request, response, query, params) {
   const index = students.findIndex((item) => item.id === Number(params.id));
   if (index === -1) {
-    sendJson(response, 404, { error: 'Студент не найден' });
+    sendJson(response, 404, { error: 'Student not found' });
     return;
   }
   const [removed] = students.splice(index, 1);
@@ -119,7 +119,7 @@ const server = http.createServer(async (request, response) => {
   }
 
   if (matches.length === 0) {
-    sendJson(response, 404, { error: 'Маршрут не найден' });
+    sendJson(response, 404, { error: 'Route not found' });
     return;
   }
 
@@ -156,18 +156,18 @@ async function call(method, path, body) {
 async function demo() {
   demoMode = true;
   await new Promise((resolve) => server.listen(PORT, resolve));
-  console.log(`Сервер запущен на порту ${PORT}`);
+  console.log(`Server started on port ${PORT}`);
 
   await call('GET', '/api/students');
   await call('GET', `/api/students?group=${encodeURIComponent(GROUP)}`);
   await call('GET', '/api/students/1');
-  await call('POST', '/api/students', { name: 'Петр', group: GROUP });
-  await call('PUT', '/api/students/1', { name: 'Иван Иванов' });
+  await call('POST', '/api/students', { name: 'Peter', group: GROUP });
+  await call('PUT', '/api/students/1', { name: 'Ivan Ivanov' });
   await call('DELETE', '/api/students/1');
   await call('PATCH', '/api/students/1');
 
   console.log('');
-  console.log('=== Логи ===');
+  console.log('=== Logs ===');
   demoLogs.forEach((line) => console.log(line));
 
   await new Promise((resolve) => server.close(resolve));
@@ -177,6 +177,6 @@ if (require.main === module) {
   if (process.argv.includes('--demo')) {
     demo();
   } else {
-    server.listen(PORT, () => console.log(`Сервер запущен на порту ${PORT}`));
+    server.listen(PORT, () => console.log(`Server started on port ${PORT}`));
   }
 }

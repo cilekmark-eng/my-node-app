@@ -2,8 +2,8 @@
 
 const http = require('http');
 
-const GROUP = 'ББМО-01-23';
-const STUDENT = 'Чилек Марк Геннадьевич';
+const GROUP = 'BBMO-01-23';
+const STUDENT = 'Chilek Mark Gennadievich';
 const PORT = 3000;
 
 function timestamp() {
@@ -15,7 +15,7 @@ function timestamp() {
 
 function page(title, lines) {
   const content = lines.map((line) => `<p>${line}</p>`).join('\n');
-  return `<!DOCTYPE html>\n<html lang="ru">\n<head><meta charset="utf-8"><title>${title}</title></head>\n` +
+  return `<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>${title}</title></head>\n` +
     `<body>\n<h1>=== ${title} ===</h1>\n${content}\n</body>\n</html>`;
 }
 
@@ -35,27 +35,27 @@ const server = http.createServer((request, response) => {
 
   if (request.method === 'GET' && request.url === '/') {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    response.end(page('Лабораторная работа №20', [`Группа: ${GROUP}`, `Метод: ${request.method}`, `URL: ${request.url}`]));
+    response.end(page('Laboratory work No. 20', [`Group: ${GROUP}`, `Method: ${request.method}`, `URL: ${request.url}`]));
     return;
   }
 
   if (request.method === 'GET' && request.url === '/about') {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    response.end(page('О студенте', [`Группа: ${GROUP}`, `Студент: ${STUDENT}`]));
+    response.end(page('About the student', [`Group: ${GROUP}`, `Student: ${STUDENT}`]));
     return;
   }
 
   response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-  response.end(page('404 Not Found', [`Путь ${request.url} не найден`]));
+  response.end(page('404 Not Found', [`Path ${request.url} not found`]));
 });
 
 async function demo() {
   await new Promise((resolve) => server.listen(PORT, resolve));
-  console.log(`Сервер запущен на порту ${PORT}`);
+  console.log(`Server started on port ${PORT}`);
 
   for (const path of ['/', '/about', '/unknown']) {
     console.log('');
-    console.log(`# В браузере: http://localhost:${PORT}${path}`);
+    console.log(`# In browser: http://localhost:${PORT}${path}`);
     const response = await fetch(`http://localhost:${PORT}${path}`);
     console.log(`HTTP ${response.status} ${response.statusText}`);
     console.log(toText(await response.text()));
@@ -68,6 +68,6 @@ if (require.main === module) {
   if (process.argv.includes('--demo')) {
     demo();
   } else {
-    server.listen(PORT, () => console.log(`Сервер запущен на порту ${PORT}`));
+    server.listen(PORT, () => console.log(`Server started on port ${PORT}`));
   }
 }

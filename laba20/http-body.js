@@ -2,7 +2,7 @@
 
 const http = require('http');
 
-const GROUP = 'ББМО-01-23';
+const GROUP = 'BBMO-01-23';
 const PORT = 3000;
 const LIMIT = 1024 * 1024;
 
@@ -66,7 +66,7 @@ const server = http.createServer(async (request, response) => {
 
   try {
     const { buffer, size } = await readBody(request);
-    console.log(`[BODY] ${request.url} размер тела: ${size} байт`);
+    console.log(`[BODY] ${request.url} body size: ${size} bytes`);
 
     const contentType = request.headers['content-type'] || 'text/plain';
     const parsed = parseBody(buffer, contentType);
@@ -90,17 +90,17 @@ const server = http.createServer(async (request, response) => {
     send(response, 200, 'text/plain; charset=utf-8', parsed.value);
   } catch (error) {
     const status = error.statusCode || 400;
-    console.log(`[BODY] ${request.url} размер тела: ${error.size} байт → ${status} Payload Too Large`);
+    console.log(`[BODY] ${request.url} body size: ${error.size} bytes -> ${status} Payload Too Large`);
     send(response, status, 'text/plain; charset=utf-8', `${status} Payload Too Large`);
   }
 });
 
 async function demo() {
   await new Promise((resolve) => server.listen(PORT, resolve));
-  console.log(`Сервер запущен на порту ${PORT}`);
+  console.log(`Server started on port ${PORT}`);
 
   console.log('');
-  console.log('# POST /echo с JSON');
+  console.log('# POST /echo with JSON');
   console.log(`$ curl -X POST http://localhost:${PORT}/echo -H "Content-Type: application/json" -d '{"message": "Hello"}'`);
   let response = await fetch(`http://localhost:${PORT}/echo`, {
     method: 'POST',
@@ -110,7 +110,7 @@ async function demo() {
   console.log(await response.text());
 
   console.log('');
-  console.log('# POST /echo с text/plain');
+  console.log('# POST /echo with text/plain');
   console.log(`$ curl -X POST http://localhost:${PORT}/echo -H "Content-Type: text/plain" -d 'Hello, world!'`);
   response = await fetch(`http://localhost:${PORT}/echo`, {
     method: 'POST',
@@ -121,16 +121,16 @@ async function demo() {
 
   console.log('');
   console.log('# POST /form');
-  console.log(`$ curl -X POST http://localhost:${PORT}/form -d 'name=Иван&group=ББМО-01-23'`);
+  console.log(`$ curl -X POST http://localhost:${PORT}/form -d 'name=Ivan&group=BBMO-01-23'`);
   response = await fetch(`http://localhost:${PORT}/form`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: 'name=Иван&group=ББМО-01-23',
+    body: 'name=Ivan&group=BBMO-01-23',
   });
   console.log(await response.text());
 
   console.log('');
-  console.log('# Превышение размера (1 МБ)');
+  console.log('# Size limit exceeded (1 MB)');
   console.log(`$ curl -X POST http://localhost:${PORT}/echo -H "Content-Type: application/json" -d @large-file.json`);
   const large = JSON.stringify({ data: 'x'.repeat(LIMIT) });
   response = await fetch(`http://localhost:${PORT}/echo`, {
@@ -147,6 +147,6 @@ if (require.main === module) {
   if (process.argv.includes('--demo')) {
     demo();
   } else {
-    server.listen(PORT, () => console.log(`Сервер запущен на порту ${PORT}`));
+    server.listen(PORT, () => console.log(`Server started on port ${PORT}`));
   }
 }

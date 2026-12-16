@@ -6,8 +6,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const GROUP = 'ББМО-01-23';
-// Значение HTTP-заголовка должно быть в Latin-1: кириллица в X-Group недопустима.
+const GROUP = 'BBMO-01-23';
+// An HTTP header value must be Latin-1: Cyrillic in X-Group is not allowed.
 const GROUP_HEADER = 'BBMO-01-23';
 const PORT = 3000;
 const HTTPS_PORT = 3443;
@@ -193,7 +193,7 @@ function streamRoute(request, response) {
     sent += chunk.length;
     const percent = Math.floor((sent / stats.size) * 100);
     if (percent >= nextProgress) {
-      console.log(`[STREAM] ${sent} / ${stats.size} байт (${percent}%)`);
+      console.log(`[STREAM] ${sent} / ${stats.size} bytes (${percent}%)`);
       nextProgress += 25;
     }
   });
@@ -210,8 +210,8 @@ function routesMiddleware(request, response, next) {
 
   if (request.method === 'GET' && url.pathname === '/') {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    response.end('<!DOCTYPE html>\n<html lang="ru">\n<head><meta charset="utf-8"><title>HTTP advanced</title></head>\n' +
-      `<body>\n<h1>=== HTTP-сервер работает! ===</h1>\n<p>Группа: ${GROUP}</p>\n</body>\n</html>`);
+    response.end('<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>HTTP advanced</title></head>\n' +
+      `<body>\n<h1>=== HTTP server is running! ===</h1>\n<p>Group: ${GROUP}</p>\n</body>\n</html>`);
     return;
   }
 
@@ -279,8 +279,8 @@ const httpsServer = https.createServer(
   (request, response) => {
     response.setHeader('X-Group', GROUP_HEADER);
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    response.end('<!DOCTYPE html>\n<html lang="ru">\n<head><meta charset="utf-8"><title>HTTPS</title></head>\n' +
-      `<body>\n<h1>=== HTTPS работает! ===</h1>\n<p>Группа: ${GROUP}</p>\n</body>\n</html>`);
+    response.end('<!DOCTYPE html>\n<html lang="en">\n<head><meta charset="utf-8"><title>HTTPS</title></head>\n' +
+      `<body>\n<h1>=== HTTPS works! ===</h1>\n<p>Group: ${GROUP}</p>\n</body>\n</html>`);
   },
 );
 
@@ -302,22 +302,22 @@ function startServers() {
     new Promise((resolve) => httpServer.listen(PORT, resolve)),
     new Promise((resolve) => httpsServer.listen(HTTPS_PORT, resolve)),
   ]).then(() => {
-    console.log(`[INFO] HTTP-сервер запущен на порту ${PORT}`);
-    console.log(`[INFO] HTTPS-сервер запущен на порту ${HTTPS_PORT}`);
-    console.log(`[INFO] Группа: ${GROUP}`);
+    console.log(`[INFO] HTTP server started on port ${PORT}`);
+    console.log(`[INFO] HTTPS server started on port ${HTTPS_PORT}`);
+    console.log(`[INFO] Group: ${GROUP}`);
   });
 }
 
 function shutdown(signal) {
   console.log('');
-  console.log(`[INFO] Получен ${signal}. Завершение работы...`);
+  console.log(`[INFO] Received ${signal}. Shutting down...`);
   return Promise.all([
     new Promise((resolve) => httpServer.close(() => {
-      console.log('[INFO] HTTP-сервер остановлен');
+      console.log('[INFO] HTTP server stopped');
       resolve();
     })),
     new Promise((resolve) => httpsServer.close(() => {
-      console.log('[INFO] HTTPS-сервер остановлен');
+      console.log('[INFO] HTTPS server stopped');
       resolve();
     })),
   ]);
@@ -336,7 +336,7 @@ async function demo() {
   await startServers();
 
   console.log('');
-  console.log('# Статика');
+  console.log('# Static files');
   console.log(`$ curl http://localhost:${PORT}/static/index.html`);
   let response = await fetch(`http://localhost:${PORT}/static/index.html`);
   const html = await response.text();
@@ -344,7 +344,7 @@ async function demo() {
   console.log('...');
 
   console.log('');
-  console.log('# Кэширование статики');
+  console.log('# Static caching');
   console.log(`$ curl -I http://localhost:${PORT}/static/style.css`);
   response = await fetch(`http://localhost:${PORT}/static/style.css`, { method: 'HEAD' });
   const etag = response.headers.get('etag');
@@ -359,7 +359,7 @@ async function demo() {
   console.log(`HTTP/1.1 ${response.status} ${response.statusText}`);
 
   console.log('');
-  console.log('# Защита от path traversal');
+  console.log('# Path traversal protection');
   console.log(`$ curl http://localhost:${PORT}/static/../secret.txt`);
   const traversalStatus = await new Promise((resolve, reject) => {
     const request = http.request({ host: 'localhost', port: PORT, path: '/static/../secret.txt' }, (res) => {
@@ -372,16 +372,16 @@ async function demo() {
   console.log(`${traversalStatus} ${traversalStatus === 403 ? 'Forbidden' : 'Not Found'}`);
 
   console.log('');
-  console.log('# Кэширование GET-запросов (60 секунд)');
-  await showCache('1-й запрос');
-  await showCache('2-й запрос');
+  console.log('# GET request caching (60 seconds)');
+  await showCache('1st request');
+  await showCache('2nd request');
   console.log(`$ curl -X POST http://localhost:${PORT}/cached-data`);
   response = await fetch(`http://localhost:${PORT}/cached-data`, { method: 'POST' });
   console.log(await response.text());
-  await showCache('После изменения');
+  await showCache('After change');
 
   console.log('');
-  console.log('# Стриминг');
+  console.log('# Streaming');
   console.log(`$ curl http://localhost:${PORT}/stream > big-file.zip`);
   const received = await new Promise((resolve, reject) => {
     const request = http.get({ host: 'localhost', port: PORT, path: '/stream' }, (res) => {
@@ -393,7 +393,7 @@ async function demo() {
     });
     request.on('error', reject);
   });
-  console.log(`[CLIENT] получено ${received} байт`);
+  console.log(`[CLIENT] received ${received} bytes`);
 
   console.log('');
   console.log('# HTTPS');
@@ -410,17 +410,17 @@ async function demo() {
   console.log(toText(httpsBody));
 
   console.log('');
-  console.log('# Метрики');
+  console.log('# Metrics');
   console.log(`$ curl http://localhost:${PORT}/metrics`);
   response = await fetch(`http://localhost:${PORT}/metrics`);
   console.log(await response.text());
 
   console.log('');
-  console.log('# Логи (access.log)');
+  console.log('# Logs (access.log)');
   const logLines = fs.readFileSync(LOG_FILE, 'utf8').trim().split('\n');
   logLines.slice(-8).forEach((line) => console.log(line));
 
-  await shutdown('SIGINT (демонстрация)');
+  await shutdown('SIGINT (demo)');
 }
 
 if (require.main === module) {

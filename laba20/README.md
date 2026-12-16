@@ -1,125 +1,125 @@
-# Лабораторная работа №20
+# Laboratory work No. 20
 
-**Тема:** Исследование методов управления маршрутами с использованием объекта HTTP Request.
+**Topic:** Study of route management methods using the HTTP Request object.
 
-**Студент:** Чилек Марк Геннадьевич
-**Группа:** ББМО-01-23
+**Student:** Chilek Mark Gennadievich
+**Group:** BBMO-01-23
 
-Работа выполнена на чистом Node.js (модуль `http`), без сторонних фреймворков.
-Все программы содержат демонстрационный режим `--demo`, который поднимает сервер,
-выполняет запросы и печатает ответы в консоль (по этому выводу сделаны скриншоты).
+The work is implemented on pure Node.js (the `http` module), without third-party frameworks.
+Every program has a demo mode, `--demo`, which starts the server, performs the requests and
+prints the responses to the console (the screenshots are made from this output).
 
-## Структура проекта
+## Project structure
 
 ```
 laba20/
-├── certs/                  # самоподписанный сертификат для HTTPS
+├── certs/                  # self-signed certificate for HTTPS
 │   ├── cert.pem
 │   └── key.pem
-├── public/                 # статические файлы (раздаются заданием 5)
+├── public/                 # static files (served by task 5)
 │   ├── index.html
 │   └── style.css
-├── screenshots/            # скриншоты к отчёту
-├── http-server.js          # Задание 1 (базовый уровень)
-├── http-headers.js         # Задание 2 (средний уровень)
-├── http-body.js            # Задание 3 (средний уровень)
-├── http-router.js          # Задание 4 (продвинутый уровень)
-├── http-advanced.js        # Задание 5 (экспертный уровень)
+├── screenshots/            # screenshots for the report
+├── http-server.js          # Task 1 (basic level)
+├── http-headers.js         # Task 2 (intermediate level)
+├── http-body.js            # Task 3 (intermediate level)
+├── http-router.js          # Task 4 (advanced level)
+├── http-advanced.js        # Task 5 (expert level)
 └── README.md
 ```
 
-## Запуск
+## Running
 
 ```bash
-# обычный запуск сервера
+# start the server normally
 node http-server.js
 
-# демонстрация с автоматическими запросами (для скриншота)
+# run the demo with automatic requests (for the screenshot)
 node http-server.js --demo
 ```
 
-Для всех пяти файлов имя порта по умолчанию — `3000` (HTTPS в задании 5 — `3443`).
+For all five files the default port is `3000` (HTTPS in task 5 uses `3443`).
 
-## Задание 1. Базовый уровень — `http-server.js`
+## Task 1. Basic level - `http-server.js`
 
-Первый HTTP-сервер на `http.createServer`. Разбор `request.method` и `request.url`.
+The first HTTP server built with `http.createServer`. Parsing `request.method` and `request.url`.
 
-| Метод | Путь     | Ответ                                            |
-|-------|----------|--------------------------------------------------|
-| GET   | `/`      | HTML: группа, метод, URL                         |
-| GET   | `/about` | HTML: группа и ФИО студента                      |
-| любой | прочее   | 404 Not Found                                    |
+| Method | Path     | Response                                  |
+|--------|----------|-------------------------------------------|
+| GET    | `/`      | HTML: group, method, URL                  |
+| GET    | `/about` | HTML: group and the student's full name   |
+| any    | other    | 404 Not Found                             |
 
-Скриншот: `screenshots/task1.png`.
+Screenshot: `screenshots/task1.png`.
 
-## Задание 2. Средний уровень — `http-headers.js`
+## Task 2. Intermediate level - `http-headers.js`
 
-Работа с заголовками запроса и ответа: `response.setHeader/getHeader/hasHeader/removeHeader`.
+Working with request and response headers: `response.setHeader/getHeader/hasHeader/removeHeader`.
 
-| Метод | Путь             | Ответ                                                        |
-|-------|------------------|-------------------------------------------------------------|
-| GET   | `/headers`       | JSON со всеми заголовками запроса, методом, URL, httpVersion |
-| GET   | `/headers/set`   | устанавливает заголовки, демонстрирует removeHeader          |
-| GET   | `/headers/check` | проверки `hasHeader` для content-type / x-group / x-unknown  |
+| Method | Path             | Response                                                     |
+|--------|------------------|-------------------------------------------------------------|
+| GET    | `/headers`       | JSON with all request headers, method, URL, httpVersion      |
+| GET    | `/headers/set`   | sets headers and demonstrates removeHeader                   |
+| GET    | `/headers/check` | `hasHeader` checks for content-type / x-group / x-unknown    |
 
-Примечание: HTTP-заголовки допускают только Latin-1, поэтому кириллическая группа
-передаётся в заголовке `X-Group` в латинской транслитерации — `BBMO-01-23`.
+Note: HTTP headers allow only Latin-1, so the Cyrillic group is sent in the `X-Group`
+header using its Latin spelling - `BBMO-01-23`.
 
-Скриншот: `screenshots/task2.png`.
+Screenshot: `screenshots/task2.png`.
 
-## Задание 3. Средний уровень — `http-body.js`
+## Task 3. Intermediate level - `http-body.js`
 
-Чтение тела запроса через Readable Stream (события `data` / `end` / `error`).
-Лимит тела — 1 МБ; при превышении возвращается `413 Payload Too Large`.
+Reading the request body through a Readable Stream (events `data` / `end` / `error`).
+The body limit is 1 MB; exceeding it returns `413 Payload Too Large`.
 
-| Метод | Путь    | Тело                              | Ответ                                  |
-|-------|---------|-----------------------------------|----------------------------------------|
-| POST  | `/echo` | JSON / text / octet-stream        | эхо тела (для JSON добавляется `group`)|
-| POST  | `/form` | `application/x-www-form-urlencoded` | разобранные поля формы               |
+| Method | Path    | Body                                | Response                                |
+|--------|---------|-------------------------------------|-----------------------------------------|
+| POST   | `/echo` | JSON / text / octet-stream          | echoes the body (JSON gets a `group` field) |
+| POST   | `/form` | `application/x-www-form-urlencoded` | parsed form fields                      |
 
-Скриншот: `screenshots/task3.png`.
+Screenshot: `screenshots/task3.png`.
 
-## Задание 4. Продвинутый уровень — `http-router.js`
+## Task 4. Advanced level - `http-router.js`
 
-Маршрутизация на основе регулярных выражений и REST API (CRUD над студентами).
-Корректная обработка `404` (нет маршрута) и `405` (нет метода), логирование запросов.
+Routing based on regular expressions and a REST API (CRUD over students).
+Correct handling of `404` (no route) and `405` (no method), plus request logging.
 
-| Метод  | Путь                | Действие                     |
-|--------|---------------------|------------------------------|
-| GET    | `/api/students`     | список (+ фильтр `?group`)   |
-| GET    | `/api/students/:id` | один студент                 |
-| POST   | `/api/students`     | создание (201)               |
-| PUT    | `/api/students/:id` | обновление                   |
-| DELETE | `/api/students/:id` | удаление                     |
+| Method | Path                | Action                        |
+|--------|---------------------|-------------------------------|
+| GET    | `/api/students`     | list (+ `?group` filter)      |
+| GET    | `/api/students/:id` | a single student              |
+| POST   | `/api/students`     | create (201)                  |
+| PUT    | `/api/students/:id` | update                        |
+| DELETE | `/api/students/:id` | delete                        |
 
-Скриншоты: `screenshots/task4-api.png`, `screenshots/task4-logs.png`.
+Screenshots: `screenshots/task4-api.png`, `screenshots/task4-logs.png`.
 
-## Задание 5. Экспертный уровень — `http-advanced.js`
+## Task 5. Expert level - `http-advanced.js`
 
-Цепочка middleware `(req, res, next)`, кэширование, статика, HTTPS, стриминг,
-метрики и логирование.
+A middleware chain `(req, res, next)`, caching, static files, HTTPS, streaming,
+metrics and logging.
 
-- Middleware: `groupHeader → requestLogger → cacheMiddleware → staticMiddleware → routesMiddleware → notFoundMiddleware`.
-- Заголовок `X-Group: BBMO-01-23` добавляется ко всем ответам.
-- Кэш GET-запросов на 60 секунд (`X-Cache: HIT/MISS`), запись в `access.log`.
-- Статика `/static/*` с ETag и `Last-Modified`, ответ `304 Not Modified` при `If-None-Match`.
-- Защита от path traversal: запрос вида `/static/../secret.txt` → `403 Forbidden`.
-- `GET /stream` — отдача большого файла потоком через `fs.createReadStream().pipe()`.
-- `GET /metrics` — счётчики запросов по методам и статусам.
-- HTTPS-сервер на порту `3443` (самоподписанный сертификат).
-- Корректное завершение по `SIGINT`.
+- Middleware: `groupHeader -> requestLogger -> cacheMiddleware -> staticMiddleware -> routesMiddleware -> notFoundMiddleware`.
+- The `X-Group: BBMO-01-23` header is added to every response.
+- GET requests are cached for 60 seconds (`X-Cache: HIT/MISS`) and written to `access.log`.
+- Static files under `/static/*` with ETag and `Last-Modified`; `304 Not Modified` on `If-None-Match`.
+- Path traversal protection: a request such as `/static/../secret.txt` returns `403 Forbidden`.
+- `GET /stream` - serves a large file as a stream via `fs.createReadStream().pipe()`.
+- `GET /metrics` - request counters by method and status.
+- HTTPS server on port `3443` (self-signed certificate).
+- Graceful shutdown on `SIGINT`.
 
-Скриншоты: `screenshots/task5-static.png`, `screenshots/task5-stream.png`.
+Screenshots: `screenshots/task5-static.png`, `screenshots/task5-stream.png`.
 
-## Скриншоты
+## Screenshots
 
-| Файл                          | Что показывает                                  |
-|-------------------------------|-------------------------------------------------|
-| `screenshots/structure.png`   | структура проекта                               |
-| `screenshots/task1.png`       | задание 1: `/`, `/about`, 404                   |
-| `screenshots/task2.png`       | задание 2: заголовки запроса и ответа           |
-| `screenshots/task3.png`       | задание 3: чтение тела, 413                     |
-| `screenshots/task4-api.png`   | задание 4: REST API (CRUD)                       |
-| `screenshots/task4-logs.png`  | задание 4: логи запросов                        |
-| `screenshots/task5-static.png`| задание 5: статика, кэш, path traversal         |
-| `screenshots/task5-stream.png`| задание 5: стриминг, HTTPS, метрики, логи       |
+| File                           | What it shows                                 |
+|--------------------------------|-----------------------------------------------|
+| `screenshots/structure.png`    | project structure                             |
+| `screenshots/task1.png`        | task 1: `/`, `/about`, 404                    |
+| `screenshots/task2.png`        | task 2: request and response headers          |
+| `screenshots/task3.png`        | task 3: body reading, 413                     |
+| `screenshots/task4-api.png`    | task 4: REST API (CRUD)                       |
+| `screenshots/task4-logs.png`   | task 4: request logs                          |
+| `screenshots/task5-static.png` | task 5: static files, caching, path traversal |
+| `screenshots/task5-stream.png` | task 5: streaming, HTTPS, metrics, logs       |
