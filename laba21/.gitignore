@@ -1,0 +1,13 @@
+node_modules/
+
+# Artifacts produced when the scripts are run
+students.csv
+students-timeout.csv
+errors.log
+errors-timeout.log
+errors-async.log
+output-pipe.txt
+output-pipeline.txt
+output-pipe-error.txt
+output-pipeline-error.txt
+output-chain.txt
