@@ -1,0 +1,23 @@
+{
+  "name": "laba23-mongodb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LR23: Working with MongoDB using Node.js",
+  "main": "task1-connection.js",
+  "scripts": {
+    "task1": "node task1-connection.js",
+    "task1:bad": "node task1-connection.js --scenario=bad",
+    "task2": "node task2-crud.js",
+    "task3": "node task3-cursor-aggregation.js",
+    "task4": "node task4-transactions-changestreams.js",
+    "start": "node task5/server.js"
+  },
+  "dependencies": {
+    "@koa/router": "^12.0.1",
+    "dotenv": "^16.4.5",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "mongodb": "^6.10.0",
+    "ws": "^8.18.0"
+  }
+}
