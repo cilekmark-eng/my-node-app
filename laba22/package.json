@@ -1,0 +1,25 @@
+{
+  "name": "laba22-mysql",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LR22: MySQL connection methods and database operations",
+  "main": "task1-connection.js",
+  "scripts": {
+    "task1": "node task1-connection.js",
+    "task1:auth": "node task1-connection.js --scenario=auth",
+    "task1:host": "node task1-connection.js --scenario=host",
+    "task2": "node task2-crud.js",
+    "task3": "node task3-errors-streaming.js",
+    "task4": "node task4-dao.js",
+    "start": "node task5/server.js",
+    "migrate": "node task5/migrations/run.js up",
+    "migrate:rollback": "node task5/migrations/run.js rollback"
+  },
+  "dependencies": {
+    "@koa/router": "^12.0.1",
+    "dotenv": "^16.4.5",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "mysql2": "^3.11.3"
+  }
+}
