@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Задание 1. Базовый REST API</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1e1e1e; }
+  .term {
+    display: inline-block;
+    min-width: 900px;
+    max-width: 1240px;
+    padding: 22px 26px;
+    box-sizing: border-box;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #cccccc;
+  }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .comment { color: #6a9955; }
+  .cmd { color: #4ec9b0; }
+  .heading { color: #4fc1ff; font-weight: bold; }
+  .status { color: #dcdcaa; }
+  .dim { color: #808080; }
+  .group { color: #ce9178; }
+  .method { color: #569cd6; }
+  .ok { color: #6a9955; }
+  .warn { color: #f48771; }
+  .err { color: #ff6b6b; }
+  .tag { color: #569cd6; }
+  .key { color: #9cdcfe; }
+  .str { color: #ce9178; }
+</style>
+</head>
+<body>
+<div class="term"><pre><span class="heading"># ===== Задание 1. Базовый REST API на Koa.js =====</span>
+
+<span class="cmd">$ curl http://localhost:3000/api/users?limit=3</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] find
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users?limit=3 <span class="ok">200</span> 7ms
+HTTP 200 OK
+{"data":[{"_id":"6b24d2f692227f44fee89112","name":"Администратор","email":"admin@example.com","group_name":"ББМО-01-23","age":30,"course":4,"role":"admin","createdAt":"2026-12-18T06:30:14.994Z","updatedAt":"2026-12-18T06:30:14.994Z"},{"_id":"6b24d2f692227f44fee8910c","name":"Алексей 19","email":"user19@example.com","group_name":"ББМО-01-23","age":21,"course":3,"role":"user","createdAt":"2026-12-17T12:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f692227f44fee89102","name":"Алексей 9","email":"user9@example.com","group_name":"ББМО-03-23","age":25,"course":1,"role":"user","createdAt":"2026-12-17T22:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"}],"pagination":{"total":25,"page":1,"limit":3,"pages":9}}
+
+<span class="cmd">$ curl -X POST http://localhost:3000/api/users -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"name":"Петр","email":"petr@example.com","group_name":"ББМО-01-23","age":20,"course":2}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Создание пользователя: petr@example.com
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Проверка уникальности email
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findByEmail
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] insertOne
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Email отправлен: petr@example.com
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">POST</span> /api/users <span class="ok">201</span> 6ms
+HTTP 201 Created
+{"data":{"role":"user","name":"Петр","email":"petr@example.com","group_name":"ББМО-01-23","age":20,"course":2,"createdAt":"2026-12-18T06:30:15.152Z","updatedAt":"2026-12-18T06:30:15.152Z","_id":"6b24d2f792227f44fee89114"}}
+
+<span class="cmd">$ curl http://localhost:3000/api/users/6b24d2f792227f44fee89114</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findOne
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users/6b24d2f792227f44fee89114 <span class="ok">200</span> 2ms
+HTTP 200 OK
+{"data":{"_id":"6b24d2f792227f44fee89114","role":"user","name":"Петр","email":"petr@example.com","group_name":"ББМО-01-23","age":20,"course":2,"createdAt":"2026-12-18T06:30:15.152Z","updatedAt":"2026-12-18T06:30:15.152Z"}}
+
+<span class="cmd">$ curl -X PUT http://localhost:3000/api/users/6b24d2f792227f44fee89114 -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"age":21,"course":3}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findOne
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findOneAndUpdate
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">PUT</span> /api/users/6b24d2f792227f44fee89114 <span class="ok">200</span> 4ms
+HTTP 200 OK
+{"data":{"_id":"6b24d2f792227f44fee89114","role":"user","name":"Петр","email":"petr@example.com","group_name":"ББМО-01-23","age":21,"course":3,"createdAt":"2026-12-18T06:30:15.152Z","updatedAt":"2026-12-18T06:30:15.161Z"}}
+
+<span class="cmd">$ curl -X POST http://localhost:3000/api/users -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"name":"П","email":"invalid","group_name":"ABC","age":10}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 400 Validation failed
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">POST</span> /api/users <span class="warn">400</span> 1ms
+HTTP 400 Bad Request
+{"error":"Validation failed","status":400,"details":[{"field":"name","message":"минимум 2 символа"},{"field":"email","message":"неверный формат"},{"field":"group_name","message":"формат ББМО-XX-XX"},{"field":"age","message":"минимум 16"}]}
+
+<span class="cmd">$ curl -X POST http://localhost:3000/api/users -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"name":"Дубликат","email":"petr@example.com","group_name":"ББМО-01-23","age":20}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Создание пользователя: petr@example.com
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Проверка уникальности email
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findByEmail
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 409 Email already exists
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">POST</span> /api/users <span class="warn">409</span> 3ms
+HTTP 409 Conflict
+{"error":"Email already exists","status":409}
+
+<span class="cmd">$ curl http://localhost:3000/api/users/999</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findOne
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 404 User not found
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users/999 <span class="warn">404</span> 1ms
+HTTP 404 Not Found
+{"error":"User not found","status":404}
+
+<span class="cmd">$ curl http://localhost:3000/api/users?limit=1</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] find
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users?limit=1 <span class="ok">200</span> 3ms
+HTTP 200 OK
+x-group: BBMO-01-23
+content-type: application/json; charset=utf-8
+{"data":[{"_id":"6b24d2f692227f44fee89112","name":"Администратор","email":"admin@example.com","group_name":"ББМО-01-23","age":30,"course":4,"role":"admin","createdAt":"2026-12-18T06:30:14.994Z","updatedAt":"2026-12-18T06:30:14.994Z"}],"pagination":{"total":26,"page":1,"limit":1,"pages":26}}
+
+</pre></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+node_modules
+coverage
+logs
+.env
+.git
+.github
+tests
+screenshots
+task1
+task2
+task3
+task4

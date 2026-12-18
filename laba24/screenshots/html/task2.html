@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Задание 2. MVC: модель, сервис, контроллер</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1e1e1e; }
+  .term {
+    display: inline-block;
+    min-width: 900px;
+    max-width: 1240px;
+    padding: 22px 26px;
+    box-sizing: border-box;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #cccccc;
+  }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .comment { color: #6a9955; }
+  .cmd { color: #4ec9b0; }
+  .heading { color: #4fc1ff; font-weight: bold; }
+  .status { color: #dcdcaa; }
+  .dim { color: #808080; }
+  .group { color: #ce9178; }
+  .method { color: #569cd6; }
+  .ok { color: #6a9955; }
+  .warn { color: #f48771; }
+  .err { color: #ff6b6b; }
+  .tag { color: #569cd6; }
+  .key { color: #9cdcfe; }
+  .str { color: #ce9178; }
+</style>
+</head>
+<body>
+<div class="term"><pre><span class="heading"># ===== Задание 2. MVC: модель, сервис, контроллер =====</span>
+
+User.findAll({ limit: 2 })
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] find
+{
+  <span class="key">"total"</span>: 26,
+  <span class="key">"items"</span>: [
+    "admin@example.com",
+    "user19@example.com"
+  ]
+}
+
+UserService.create({ ... })
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Создание пользователя: service@example.com
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Проверка уникальности email
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findByEmail
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] insertOne
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Email отправлен: service@example.com
+{
+  <span class="key">"role"</span>: <span class="str">"user"</span>,
+  <span class="key">"name"</span>: <span class="str">"Сервисный пользователь"</span>,
+  <span class="key">"email"</span>: <span class="str">"service@example.com"</span>,
+  <span class="key">"group_name"</span>: <span class="str">"ББМО-01-23"</span>,
+  <span class="key">"age"</span>: 22,
+  <span class="key">"course"</span>: 2,
+  <span class="key">"createdAt"</span>: <span class="str">"2026-12-18T06:30:15.183Z"</span>,
+  <span class="key">"updatedAt"</span>: <span class="str">"2026-12-18T06:30:15.183Z"</span>,
+  <span class="key">"_id"</span>: <span class="str">"6b24d2f792227f44fee89115"</span>
+}
+
+<span class="cmd">$ curl http://localhost:3000/api/users/6b24d2f792227f44fee89115</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findOne
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users/6b24d2f792227f44fee89115 <span class="ok">200</span> 2ms
+HTTP 200 OK
+x-group: BBMO-01-23
+x-ratelimit-limit: 100
+x-ratelimit-remaining: 90
+{"data":{"_id":"6b24d2f792227f44fee89115","role":"user","name":"Сервисный пользователь","email":"service@example.com","group_name":"ББМО-01-23","age":22,"course":2,"createdAt":"2026-12-18T06:30:15.183Z","updatedAt":"2026-12-18T06:30:15.183Z"}}
+
+<span class="cmd">$ curl -X POST http://localhost:3000/api/users -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"name":"Иван","email":"service@example.com","group_name":"ББМО-01-23"}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Создание пользователя: service@example.com
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Проверка уникальности email
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findByEmail
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 409 Email already exists
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">POST</span> /api/users <span class="warn">409</span> 3ms
+HTTP 409 Conflict
+{"error":"Email already exists","status":409}
+
+<span class="cmd">$ curl -X POST http://localhost:3000/api/users -H "Authorization: Bearer &lt;token&gt;" -H "Content-Type: application/json" -d '{"name":"X","email":"not-an-email","group_name":"ББМО-1-23","age":5,"course":9}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 400 Validation failed
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">POST</span> /api/users <span class="warn">400</span> 2ms
+HTTP 400 Bad Request
+{"error":"Validation failed","status":400,"details":[{"field":"name","message":"минимум 2 символа"},{"field":"email","message":"неверный формат"},{"field":"group_name","message":"формат ББМО-XX-XX"},{"field":"age","message":"минимум 16"},{"field":"course","message":"максимум 4"}]}
+
+</pre></div>
+</body>
+</html>

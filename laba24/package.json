@@ -1,0 +1,42 @@
+{
+  "name": "laba24-koa-mongodb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REST API for users on Koa.js and MongoDB",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "demo": "node scripts/demo.js",
+    "serve:demo": "node scripts/serve-demo.js",
+    "seed": "node scripts/seed.js",
+    "migrate": "node migrations/001-create-indexes.js",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --coverage --runInBand",
+    "lint": "eslint ."
+  },
+  "keywords": [],
+  "author": "Чилек Марк Геннадьевич",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@koa/router": "^15.7.2",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "joi": "^18.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "koa": "^3.3.1",
+    "koa-bodyparser": "^4.4.1",
+    "koa-helmet": "^9.0.0",
+    "mongodb": "^6.22.0",
+    "prom-client": "^15.1.3",
+    "swagger-ui-dist": "^5.36.0",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0",
+    "jest": "^30.5.2",
+    "mongodb-memory-server": "^12.0.0",
+    "supertest": "^7.3.2"
+  }
+}

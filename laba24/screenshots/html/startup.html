@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Запуск сервера</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1e1e1e; }
+  .term {
+    display: inline-block;
+    min-width: 900px;
+    max-width: 1240px;
+    padding: 22px 26px;
+    box-sizing: border-box;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #cccccc;
+  }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .comment { color: #6a9955; }
+  .cmd { color: #4ec9b0; }
+  .heading { color: #4fc1ff; font-weight: bold; }
+  .status { color: #dcdcaa; }
+  .dim { color: #808080; }
+  .group { color: #ce9178; }
+  .method { color: #569cd6; }
+  .ok { color: #6a9955; }
+  .warn { color: #f48771; }
+  .err { color: #ff6b6b; }
+  .tag { color: #569cd6; }
+  .key { color: #9cdcfe; }
+  .str { color: #ce9178; }
+</style>
+</head>
+<body>
+<div class="term"><pre><span class="cmd">$ npm start</span>
+<span class="tag">[2026-12-18 09:30:14]</span> [DB] MongoDB подключена: bbmo_01_23_demo
+<span class="tag">[2026-12-18 09:30:15]</span> [WS] WebSocket-сервер запущен на /ws
+<span class="tag">[2026-12-18 09:30:15]</span> [APP] Koa-сервер на порту 3000
+<span class="tag">[2026-12-18 09:30:15]</span> [APP] Группа: ББМО-01-23
+<span class="tag">[2026-12-18 09:30:15]</span> [APP] Swagger: http://localhost:3000/api-docs</pre></div>
+</body>
+</html>

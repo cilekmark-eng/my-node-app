@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Покрытие тестами</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1e1e1e; }
+  .term {
+    display: inline-block;
+    min-width: 900px;
+    max-width: 1240px;
+    padding: 22px 26px;
+    box-sizing: border-box;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #cccccc;
+  }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .comment { color: #6a9955; }
+  .cmd { color: #4ec9b0; }
+  .heading { color: #4fc1ff; font-weight: bold; }
+  .status { color: #dcdcaa; }
+  .dim { color: #808080; }
+  .group { color: #ce9178; }
+  .method { color: #569cd6; }
+  .ok { color: #6a9955; }
+  .warn { color: #f48771; }
+  .err { color: #ff6b6b; }
+  .tag { color: #569cd6; }
+  .key { color: #9cdcfe; }
+  .str { color: #ce9178; }
+</style>
+</head>
+<body>
+<div class="term"><pre>--------------------|---------|----------|---------|---------|-------------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s       
+--------------------|---------|----------|---------|---------|-------------------------
+All files           |   85.05 |    64.17 |    90.1 |    85.2 |                         
+ laba24             |   65.33 |    39.13 |      60 |   65.75 |                         
+  config.js         |     100 |       75 |     100 |     100 | 5                       
+  db.js             |   81.81 |    33.33 |     100 |   81.81 | 12,23-25                
+  logger.js         |      70 |       50 |   71.42 |   68.42 | 16-17,20-21,27,30       
+  metrics.js        |     100 |      100 |     100 |     100 |                         
+  notifications.js  |   27.27 |    16.66 |      20 |   28.57 | 9-14,21-37              
+ laba24/controllers |     100 |      100 |     100 |     100 |                         
+  admin.js          |     100 |      100 |     100 |     100 |                         
+  auth.js           |     100 |      100 |     100 |     100 |                         
+  users.js          |     100 |      100 |     100 |     100 |                         
+ laba24/middleware  |    80.8 |     67.1 |   90.47 |    81.3 |                         
+  auth.js           |     100 |     87.5 |     100 |     100 | 12                      
+  db.js             |     100 |      100 |     100 |     100 |                         
+  error.js          |   81.25 |    46.66 |     100 |   81.25 | 9-10,20                 
+  logger.js         |     100 |       50 |     100 |     100 | 12                      
+  rateLimit.js      |   68.18 |       50 |   66.66 |   68.18 | 9-11,25-27,34           
+  role.js           |   85.71 |       75 |     100 |   85.71 | 6                       
+  security.js       |   62.85 |    68.18 |    87.5 |    64.7 | 24-28,31-32,40-41,48-50 
+  validation.js     |     100 |      100 |     100 |     100 |                         
+ laba24/models      |   83.33 |    33.33 |   94.11 |      82 |                         
+  user.js           |   83.33 |    33.33 |   94.11 |      82 | 24-26,63-66,80-83       
+ laba24/services    |   95.13 |    77.92 |     100 |    95.1 |                         
+  authService.js    |      95 |    69.23 |     100 |      95 | 96,105,115              
+  userService.js    |   95.23 |    82.35 |     100 |   95.18 | 27,118-119,132          
+ laba24/utils       |   83.33 |       50 |     100 |   83.33 |                         
+  httpError.js      |   83.33 |       50 |     100 |   83.33 | 7                       
+ laba24/validators  |   95.45 |       40 |     100 |   95.45 |                         
+  schemas.js        |   95.45 |       40 |     100 |   95.45 | 83                      
+--------------------|---------|----------|---------|---------|-------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 85.05% ( 387/455 )
+Branches     : 64.17% ( 129/201 )
+Functions    : 90.1% ( 82/91 )
+Lines        : 85.2% ( 380/446 )
+================================================================================
+
+Test Suites: 3 passed, 3 total</pre></div>
+</body>
+</html>

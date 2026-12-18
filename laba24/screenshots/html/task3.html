@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Задание 3. Пагинация, фильтры, сортировка, поиск</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1e1e1e; }
+  .term {
+    display: inline-block;
+    min-width: 900px;
+    max-width: 1240px;
+    padding: 22px 26px;
+    box-sizing: border-box;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #cccccc;
+  }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .comment { color: #6a9955; }
+  .cmd { color: #4ec9b0; }
+  .heading { color: #4fc1ff; font-weight: bold; }
+  .status { color: #dcdcaa; }
+  .dim { color: #808080; }
+  .group { color: #ce9178; }
+  .method { color: #569cd6; }
+  .ok { color: #6a9955; }
+  .warn { color: #f48771; }
+  .err { color: #ff6b6b; }
+  .tag { color: #569cd6; }
+  .key { color: #9cdcfe; }
+  .str { color: #ce9178; }
+</style>
+</head>
+<body>
+<div class="term"><pre><span class="heading"># ===== Задание 3. Пагинация, фильтрация, сортировка, поиск =====</span>
+
+<span class="cmd">$ curl http://localhost:3000/api/users?page=2&amp;limit=5&amp;sort=-age</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] find
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users?page=2&amp;limit=5&amp;sort=-age <span class="ok">200</span> 2ms
+HTTP 200 OK
+{"data":[{"_id":"6b24d2f692227f44fee89103","name":"Наталья 10","email":"user10@example.com","group_name":"ББМО-01-23","age":26,"course":2,"role":"user","createdAt":"2026-12-17T21:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f692227f44fee89111","name":"Анна 24","email":"user24@example.com","group_name":"ББМО-03-23","age":26,"course":4,"role":"user","createdAt":"2026-12-17T07:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f692227f44fee89102","name":"Алексей 9","email":"user9@example.com","group_name":"ББМО-03-23","age":25,"course":1,"role":"user","createdAt":"2026-12-17T22:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f692227f44fee89110","name":"Петр 23","email":"user23@example.com","group_name":"ББМО-02-23","age":25,"course":3,"role":"user","createdAt":"2026-12-17T08:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f692227f44fee8910f","name":"Мария 22","email":"user22@example.com","group_name":"ББМО-01-23","age":24,"course":2,"role":"user","createdAt":"2026-12-17T09:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"}],"pagination":{"total":27,"page":2,"limit":5,"pages":6}}
+
+<span class="cmd">$ curl http://localhost:3000/api/users?group_name=%D0%91%D0%91%D0%9C%D0%9E-01-23&amp;course=2</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] find
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users?group_name=%D0%91%D0%91%D0%9C%D0%9E-01-23&amp;course=2 <span class="ok">200</span> 3ms
+HTTP 200 OK
+{"data":[{"_id":"6b24d2f692227f44fee8910f","name":"Мария 22","email":"user22@example.com","group_name":"ББМО-01-23","age":24,"course":2,"role":"user","createdAt":"2026-12-17T09:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f692227f44fee89103","name":"Наталья 10","email":"user10@example.com","group_name":"ББМО-01-23","age":26,"course":2,"role":"user","createdAt":"2026-12-17T21:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f792227f44fee89115","role":"user","name":"Сервисный пользователь","email":"service@example.com","group_name":"ББМО-01-23","age":22,"course":2,"createdAt":"2026-12-18T06:30:15.183Z","updatedAt":"2026-12-18T06:30:15.183Z"}],"pagination":{"total":3,"page":1,"limit":10,"pages":1}}
+
+<span class="cmd">$ curl http://localhost:3000/api/users?sort=-name&amp;limit=5</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] find
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users?sort=-name&amp;limit=5 <span class="ok">200</span> 2ms
+HTTP 200 OK
+{"data":[{"_id":"6b24d2f692227f44fee890fe","name":"Сергей 5","email":"user5@example.com","group_name":"ББМО-02-23","age":21,"course":1,"role":"user","createdAt":"2026-12-18T02:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f692227f44fee89108","name":"Сергей 15","email":"user15@example.com","group_name":"ББМО-03-23","age":17,"course":3,"role":"user","createdAt":"2026-12-17T16:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f792227f44fee89115","role":"user","name":"Сервисный пользователь","email":"service@example.com","group_name":"ББМО-01-23","age":22,"course":2,"createdAt":"2026-12-18T06:30:15.183Z","updatedAt":"2026-12-18T06:30:15.183Z"},{"_id":"6b24d2f692227f44fee890fc","name":"Петр 3","email":"user3@example.com","group_name":"ББМО-03-23","age":19,"course":3,"role":"user","createdAt":"2026-12-18T04:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"},{"_id":"6b24d2f692227f44fee89110","name":"Петр 23","email":"user23@example.com","group_name":"ББМО-02-23","age":25,"course":3,"role":"user","createdAt":"2026-12-17T08:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"}],"pagination":{"total":27,"page":1,"limit":5,"pages":6}}
+
+<span class="cmd">$ curl http://localhost:3000/api/users/search?q=Иван</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] aggregate text search
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users/search?q=%D0%98%D0%B2%D0%B0%D0%BD <span class="ok">200</span> 2ms
+HTTP 200 OK
+{"found":3,"data":[{"_id":"6b24d2f692227f44fee89104","name":"Иван 11","email":"user11@example.com","group_name":"ББМО-02-23","age":27,"course":3,"role":"user","createdAt":"2026-12-17T20:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z","score":0.75},{"_id":"6b24d2f692227f44fee8910e","name":"Иван 21","email":"user21@example.com","group_name":"ББМО-03-23","age":23,"course":1,"role":"user","createdAt":"2026-12-17T10:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z","score":0.75},{"_id":"6b24d2f692227f44fee890fa","name":"Иван 1","email":"user1@example.com","group_name":"ББМО-01-23","age":17,"course":1,"role":"user","createdAt":"2026-12-18T06:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z","score":0.75}]}
+
+<span class="cmd">$ curl http://localhost:3000/api/users?page=0</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 400 Validation failed
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users?page=0 <span class="warn">400</span> 1ms
+HTTP 400 Bad Request
+{"error":"Validation failed","status":400,"details":[{"field":"page","message":"должно быть больше 0"}]}
+
+<span class="cmd">$ curl http://localhost:3000/api/users?sort=password</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 400 Validation failed
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users?sort=password <span class="warn">400</span> 0ms
+HTTP 400 Bad Request
+{"error":"Validation failed","status":400,"details":[{"field":"sort","message":"недопустимое поле сортировки"}]}
+
+<span class="cmd">$ curl http://localhost:3000/api/users/stats</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] aggregate stats
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users/stats <span class="ok">200</span> 3ms
+HTTP 200 OK
+{"total":27,"averageAge":22.9,"byGroup":{"ББМО-01-23":11,"ББМО-02-23":8,"ББМО-03-23":8},"byCourse":{"1":6,"2":7,"3":7,"4":7}}
+
+<span class="cmd">$ curl http://localhost:3000/api/users/export?limit=5</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] find
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/users/export?limit=5 <span class="ok">200</span> 3ms
+HTTP 200 OK
+_id,name,email,group_name,age,course,role,createdAt
+6b24d2f692227f44fee89112,Администратор,admin@example.com,ББМО-01-23,30,4,admin,"Fri Dec 18 2026 09:30:14 GMT+0300 (Москва, стандартное время)"
+6b24d2f692227f44fee8910c,Алексей 19,user19@example.com,ББМО-01-23,21,3,user,"Thu Dec 17 2026 15:30:14 GMT+0300 (Москва, стандартное время)"
+6b24d2f692227f44fee89102,Алексей 9,user9@example.com,ББМО-03-23,25,1,user,"Fri Dec 18 2026 01:30:14 GMT+0300 (Москва, стандартное время)"
+6b24d2f692227f44fee89107,Анна 14,user14@example.com,ББМО-02-23,30,2,user,"Thu Dec 17 2026 20:30:14 GMT+0300 (Москва, стандартное время)"
+6b24d2f692227f44fee89111,Анна 24,user24@example.com,ББМО-03-23,26,4,user,"Thu Dec 17 2026 10:30:14 GMT+0300 (Москва, стандартное время)"
+6b24d2f692227f44fee890fd,Анна 4,user4@example.com,ББМО-01-23,20,4,user,"Fri Dec 18 2026 06:30:14 GMT+0300 (Москва, стандартное время)"
+
+</pre></div>
+</body>
+</html>

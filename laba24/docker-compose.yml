@@ -1,0 +1,35 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: laba24-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: laba24-app
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGODB_URI: mongodb://mongo:27017
+      DB_NAME: bbmo_01_23
+      JWT_SECRET: docker-access-secret
+      JWT_REFRESH_SECRET: docker-refresh-secret
+      CORS_ORIGINS: http://localhost:3000
+      LOG_JSON: "true"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:

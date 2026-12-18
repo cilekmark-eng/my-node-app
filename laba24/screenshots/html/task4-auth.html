@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Задание 4. JWT, роли, защита маршрутов</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1e1e1e; }
+  .term {
+    display: inline-block;
+    min-width: 900px;
+    max-width: 1240px;
+    padding: 22px 26px;
+    box-sizing: border-box;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #cccccc;
+  }
+  pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .comment { color: #6a9955; }
+  .cmd { color: #4ec9b0; }
+  .heading { color: #4fc1ff; font-weight: bold; }
+  .status { color: #dcdcaa; }
+  .dim { color: #808080; }
+  .group { color: #ce9178; }
+  .method { color: #569cd6; }
+  .ok { color: #6a9955; }
+  .warn { color: #f48771; }
+  .err { color: #ff6b6b; }
+  .tag { color: #569cd6; }
+  .key { color: #9cdcfe; }
+  .str { color: #ce9178; }
+</style>
+</head>
+<body>
+<div class="term"><pre><span class="heading"># ===== Задание 4. Аутентификация, авторизация, безопасность =====</span>
+
+<span class="cmd">$ curl -X POST http://localhost:3000/api/auth/register -H "Content-Type: application/json" -d '{"name":"Никита","email":"nikita@example.com","password":"secret123","group_name":"ББМО-01-23","age":19,"course":1}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Регистрация пользователя: nikita@example.com
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findByEmail
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] bcrypt hash password
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] insertOne
+<span class="tag">[2026-12-18 09:30:15]</span> [SERVICE] Email отправлен: nikita@example.com
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">POST</span> /api/auth/register <span class="ok">201</span> 68ms
+HTTP 201 Created
+{"data":{"userId":"6b24d2f792227f44fee89116","email":"nikita@example.com","role":"user"},"accessToken":"eyJhbGciOiJIUzI1Ni...","refreshToken":"eyJhbGciOiJIUzI1Ni...","expiresIn":900}
+
+Payload access token:
+{
+  <span class="key">"userId"</span>: <span class="str">"6b24d2f692227f44fee89112"</span>,
+  <span class="key">"email"</span>: <span class="str">"admin@example.com"</span>,
+  <span class="key">"role"</span>: <span class="str">"admin"</span>,
+  <span class="key">"iat"</span>: 1797575415,
+  <span class="key">"exp"</span>: 1797576315
+}
+TTL access token: 900 секунд
+
+<span class="cmd">$ curl -X POST http://localhost:3000/api/users -H "Content-Type: application/json" -d '{"name":"Без токена","email":"no-token@example.com","group_name":"ББМО-01-23"}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 401 Unauthorized
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">POST</span> /api/users <span class="warn">401</span> 1ms
+HTTP 401 Unauthorized
+{"error":"Unauthorized","status":401}
+
+<span class="cmd">$ curl http://localhost:3000/api/admin/users -H "Authorization: Bearer &lt;token&gt;"</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [ERROR] 403 Forbidden: admin role required
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/admin/users <span class="warn">403</span> 1ms
+HTTP 403 Forbidden
+{"error":"Forbidden: admin role required","status":403}
+
+<span class="cmd">$ curl http://localhost:3000/api/admin/users?limit=2 -H "Authorization: Bearer &lt;token&gt;"</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] find
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">GET</span> /api/admin/users?limit=2 <span class="ok">200</span> 2ms
+HTTP 200 OK
+{"data":[{"_id":"6b24d2f692227f44fee89112","name":"Администратор","email":"admin@example.com","group_name":"ББМО-01-23","age":30,"course":4,"role":"admin","createdAt":"2026-12-18T06:30:14.994Z","updatedAt":"2026-12-18T06:30:14.994Z"},{"_id":"6b24d2f692227f44fee8910c","name":"Алексей 19","email":"user19@example.com","group_name":"ББМО-01-23","age":21,"course":3,"role":"user","createdAt":"2026-12-17T12:30:14.934Z","updatedAt":"2026-12-18T06:30:14.934Z"}],"pagination":{"total":28,"page":1,"limit":2,"pages":14}}
+
+<span class="cmd">$ curl -X POST http://localhost:3000/api/auth/refresh -H "Content-Type: application/json" -d '{"refreshToken":"&lt;token&gt;"}'</span>
+<span class="tag">[2026-12-18 09:30:15]</span> [MODEL] findOne
+<span class="dim">[2026-12-18 09:30:15]</span> <span class="group">[HTTP]</span> <span class="method">POST</span> /api/auth/refresh <span class="ok">200</span> 4ms
+HTTP 200 OK
+{"data":{"userId":"6b24d2f692227f44fee89112","email":"admin@example.com"},"accessToken":"eyJhbGciOiJIUzI1Ni...","refreshToken":"eyJhbGciOiJIUzI1Ni...","expiresIn":900}
+
+email: nikita@example.com
+password в БД: undefined
+passwordHash в БД: $2b$10$YHPY6W/NRqeOcEHF9UJVquUPY/1KmWQvg0Mi24zO0bqypJ4Z6oNX6
+bcrypt-раунды: 10
+</pre></div>
+</body>
+</html>
