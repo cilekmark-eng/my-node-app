@@ -1,0 +1,12 @@
+{
+  "name": "lab18-js",
+  "version": "1.0.0",
+  "description": "ЛР №18: Исследование методов работы модуля OS (группа ББМО-01-23)",
+  "scripts": {
+    "task1": "node os-info.js",
+    "task2": "node os-resources.js",
+    "task3": "node os-network.js",
+    "task4": "node os-monitor.js"
+  },
+  "license": "ISC"
+}
